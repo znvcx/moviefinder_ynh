@@ -20,6 +20,8 @@ ynh_systemctl --service="$app" --action="stop"
 ynh_script_progression "Ensuring downward compatibility..."
 
 ynh_app_setting_set_default --key=allow_registration --value=1
+# 0.2.0 : connexion par le portail. Sans administrateur désigné, les comptes du portail sont membres.
+ynh_app_setting_set_default --key=admin --value=""
 if [ -z "${setup_code:-}" ]; then
     setup_code=$(ynh_string_random --length=12)
     ynh_app_setting_set --key=setup_code --value="$setup_code"

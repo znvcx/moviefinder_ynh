@@ -7,7 +7,7 @@ name = "MovieFinder"
 description.en = "Describe what you want to watch, an AI finds matching films and series"
 description.fr = "Décris ce que tu as envie de voir, une IA trouve les films et séries qui y correspondent"
 
-version = "0.1.5~ynh1"
+version = "0.2.0~ynh1"
 
 maintainers = ["znvcx"]
 
@@ -21,7 +21,7 @@ helpers_version = "2.1"
 architectures = "all"
 multi_instance = true
 ldap = false
-sso = false
+sso = true
 disk = "150M"
 ram.build = "300M"
 ram.runtime = "150M"
@@ -37,6 +37,13 @@ ram.runtime = "150M"
     [install.init_main_permission]
     type = "group"
     default = "visitors"
+
+    [install.admin]
+    ask.en = "Which YunoHost user becomes MovieFinder's administrator?"
+    ask.fr = "Quel compte YunoHost devient administrateur de MovieFinder ?"
+    help.en = "Logged in through the YunoHost portal, this person is an administrator from their first visit. Other portal users get a regular account automatically; accounts with an email and password still work."
+    help.fr = "Connectée par le portail YunoHost, cette personne est administratrice dès sa première visite. Les autres comptes du portail reçoivent automatiquement un compte membre ; les comptes classiques (adresse et mot de passe) fonctionnent toujours."
+    type = "user"
 
     [install.allow_registration]
     ask.en = "Allow anyone to create an account?"
@@ -60,6 +67,12 @@ ram.runtime = "150M"
 
     [resources.permissions]
     main.url = "/"
+    # Addon Stremio : l'application Stremio n'a pas de session du portail. Chaque adresse porte un jeton secret
+    # propre au compte, vérifié par MovieFinder ; sans jeton valide, rien n'est servi.
+    stremio.url = "/stremio"
+    stremio.allowed = "visitors"
+    stremio.show_tile = false
+    stremio.auth_header = false
 
     [resources.ports]
 
