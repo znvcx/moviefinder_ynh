@@ -55,8 +55,8 @@ ram.runtime = "150M"
 
 [resources]
     [resources.sources.main]
-    url = "https://github.com/znvcx/moviefinder/archive/refs/tags/v0.1.5.tar.gz"
-    sha256 = "acb983257f563a1761d2510078397706d694554c757c86668894c2d5e475e318"
+    url = "https://github.com/znvcx/moviefinder/archive/refs/tags/v0.2.0.tar.gz"
+    sha256 = "decb256d9d98de9f96497878f8767d9b15127c98e04b212003c4cf5467c15924"
     autoupdate.strategy = "latest_github_release"
 
     [resources.system_user]
