@@ -1,0 +1,70 @@
+#:schema https://raw.githubusercontent.com/YunoHost/apps/main/schemas/manifest.v2.schema.json
+
+packaging_format = 2
+
+id = "moviefinder"
+name = "MovieFinder"
+description.en = "Describe what you want to watch, an AI finds matching films and series"
+description.fr = "Décris ce que tu as envie de voir, une IA trouve les films et séries qui y correspondent"
+
+version = "0.1.0~ynh1"
+
+maintainers = ["znvcx"]
+
+[upstream]
+license = "MIT"
+code = "https://github.com/znvcx/moviefinder"
+
+[integration]
+yunohost = ">= 12.1.17"
+helpers_version = "2.1"
+architectures = "all"
+multi_instance = true
+ldap = false
+sso = false
+disk = "150M"
+ram.build = "300M"
+ram.runtime = "150M"
+
+[install]
+    [install.domain]
+    type = "domain"
+
+    [install.path]
+    type = "path"
+    default = "/moviefinder"
+
+    [install.init_main_permission]
+    type = "group"
+    default = "visitors"
+
+    [install.allow_registration]
+    ask.en = "Allow anyone to create an account?"
+    ask.fr = "Autoriser n'importe qui à créer un compte ?"
+    help.en = "You can change this later in the app's own administration page. The first account, created with the setup code shown after installation, becomes administrator."
+    help.fr = "Tu pourras changer ce réglage dans la page d'administration de l'application. Le premier compte, créé avec le code d'installation affiché après l'installation, devient administrateur."
+    type = "boolean"
+    default = true
+
+[resources]
+    [resources.sources.main]
+    url = "https://github.com/znvcx/moviefinder/archive/refs/tags/v0.1.0.tar.gz"
+    sha256 = "2e858626e389306970ff68ca1299c58264e60acf90048af2a53bc83f38b1023b"
+    autoupdate.strategy = "latest_github_release"
+
+    [resources.system_user]
+
+    [resources.install_dir]
+
+    [resources.data_dir]
+
+    [resources.permissions]
+    main.url = "/"
+
+    [resources.ports]
+
+    [resources.nodejs]
+    version = "22"
+
+    [resources.apt]
+    packages = "sqlite3"
