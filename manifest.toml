@@ -7,7 +7,7 @@ name = "MovieFinder"
 description.en = "Describe what you want to watch, an AI finds matching films and series"
 description.fr = "Décris ce que tu as envie de voir, une IA trouve les films et séries qui y correspondent"
 
-version = "0.2.5~ynh1"
+version = "0.2.6~ynh1"
 
 maintainers = ["znvcx"]
 
@@ -55,8 +55,8 @@ ram.runtime = "150M"
 
 [resources]
     [resources.sources.main]
-    url = "https://github.com/znvcx/moviefinder/archive/refs/tags/v0.2.5.tar.gz"
-    sha256 = "1c8d6f5fd96cdd8e3c35d84050c718591245d1259f0fb1968e63260a5148f9f9"
+    url = "https://github.com/znvcx/moviefinder/archive/refs/tags/v0.2.6.tar.gz"
+    sha256 = "f9cb8bc19a3b9b599ea09b9e291e77349a8dafbaad8136d7210c6c64d880433d"
     autoupdate.strategy = "latest_github_release"
 
     [resources.system_user]
