@@ -77,7 +77,7 @@ ram.runtime = "150M"
     [resources.ports]
 
     [resources.nodejs]
-    version = "22"
+    version = "26"
 
     [resources.apt]
     packages = "sqlite3"
